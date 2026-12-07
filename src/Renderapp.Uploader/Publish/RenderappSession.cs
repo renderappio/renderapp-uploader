@@ -58,7 +58,7 @@ internal sealed class RenderappSession
     public void SignOut()
     {
         accessToken = null;
-        File.Delete(storePath);
+        if (File.Exists(storePath)) File.Delete(storePath);
     }
 
     private async Task SignInAsync(CancellationToken cancellation)
