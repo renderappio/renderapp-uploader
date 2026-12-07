@@ -63,7 +63,8 @@ internal sealed class ResumeStore(Destination destination)
 
     public void Clear()
     {
-        lock (gate) File.Delete(path);
+        // File.Delete throws when the folder is missing, which it is until a first multipart upload.
+        lock (gate) if (File.Exists(path)) File.Delete(path);
     }
 
     private void Save() => StateFile.Write(path, Uploads);
